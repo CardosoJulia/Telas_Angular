@@ -1,0 +1,206 @@
+<div class="page-wrapper">
+  <div class="container py-4">
+
+    <!-- Header -->
+    <div class="page-header mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-back" (click)="onCancel()">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div>
+          <h1 class="page-title mb-0">Novo Cliente</h1>
+          <p class="page-subtitle mb-0">Preencha os dados para cadastrar um novo cliente</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Alert -->
+    <div *ngIf="successMessage" class="alert alert-success-custom d-flex align-items-center gap-2 mb-4" role="alert">
+      <i class="bi bi-check-circle-fill"></i>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Form Card -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-card">
+
+        <!-- Seção: Dados Pessoais -->
+        <div class="section-header">
+          <span class="section-icon"><i class="bi bi-person-fill"></i></span>
+          <h5 class="section-title">Dados Pessoais</h5>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Nome Completo <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control custom-input"
+              formControlName="nome"
+              placeholder="Digite o nome completo"
+              [class.is-invalid]="submitted && f['nome'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['nome'].errors">
+              <span *ngIf="f['nome'].errors['required']">Nome é obrigatório.</span>
+              <span *ngIf="f['nome'].errors['minlength']">Mínimo de 3 caracteres.</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">CPF <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control custom-input"
+              formControlName="cpf"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              (input)="formatCPF($event)"
+              [class.is-invalid]="submitted && f['cpf'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['cpf'].errors">
+              <span *ngIf="f['cpf'].errors['required']">CPF é obrigatório.</span>
+              <span *ngIf="f['cpf'].errors['pattern']">CPF inválido. Use o formato 000.000.000-00.</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Data de Nascimento <span class="required">*</span></label>
+            <input
+              type="date"
+              class="form-control custom-input"
+              formControlName="dataNascimento"
+              [class.is-invalid]="submitted && f['dataNascimento'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['dataNascimento'].errors">
+              Data de nascimento é obrigatória.
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Status</label>
+            <div class="status-toggle">
+              <div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+                <input
+                  class="form-check-input toggle-switch"
+                  type="checkbox"
+                  formControlName="ativo"
+                  id="ativoSwitch"
+                />
+                <label class="form-check-label toggle-label" for="ativoSwitch">
+                  <span [class]="form.get('ativo')?.value ? 'badge-active' : 'badge-inactive'">
+                    {{ form.get('ativo')?.value ? 'Ativo' : 'Inativo' }}
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Seção: Contato -->
+        <div class="section-header">
+          <span class="section-icon"><i class="bi bi-telephone-fill"></i></span>
+          <h5 class="section-title">Contato</h5>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">E-mail <span class="required">*</span></label>
+            <input
+              type="email"
+              class="form-control custom-input"
+              formControlName="email"
+              placeholder="exemplo@email.com"
+              [class.is-invalid]="submitted && f['email'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+              <span *ngIf="f['email'].errors['required']">E-mail é obrigatório.</span>
+              <span *ngIf="f['email'].errors['email']">E-mail inválido.</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Telefone <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control custom-input"
+              formControlName="telefone"
+              placeholder="(00) 00000-0000"
+              maxlength="15"
+              (input)="formatPhone($event)"
+              [class.is-invalid]="submitted && f['telefone'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['telefone'].errors">
+              Telefone é obrigatório.
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Seção: Endereço -->
+        <div class="section-header">
+          <span class="section-icon"><i class="bi bi-geo-alt-fill"></i></span>
+          <h5 class="section-title">Endereço</h5>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12">
+            <label class="form-label">Endereço <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control custom-input"
+              formControlName="endereco"
+              placeholder="Rua, número, complemento"
+              [class.is-invalid]="submitted && f['endereco'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['endereco'].errors">
+              Endereço é obrigatório.
+            </div>
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label">Cidade <span class="required">*</span></label>
+            <input
+              type="text"
+              class="form-control custom-input"
+              formControlName="cidade"
+              placeholder="Nome da cidade"
+              [class.is-invalid]="submitted && f['cidade'].errors"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['cidade'].errors">
+              Cidade é obrigatória.
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Estado <span class="required">*</span></label>
+            <select
+              class="form-select custom-input"
+              formControlName="estado"
+              [class.is-invalid]="submitted && f['estado'].errors"
+            >
+              <option value="">Selecione</option>
+              <option *ngFor="let uf of estados" [value]="uf">{{ uf }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="submitted && f['estado'].errors">
+              Estado é obrigatório.
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions d-flex gap-3 justify-content-end">
+          <button type="button" class="btn btn-cancel" (click)="onCancel()">
+            <i class="bi bi-x-lg me-2"></i>Cancelar
+          </button>
+          <button type="submit" class="btn btn-save">
+            <i class="bi bi-check-lg me-2"></i>Salvar Cliente
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
